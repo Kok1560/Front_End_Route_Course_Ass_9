@@ -345,52 +345,6 @@ async function planetsData() {
   let data = await fetch("https://solar-system-opendata-proxy.vercel.app/api/planets");
   let planets = await data.json();
   let finalPlanetsData = await planets.bodies;
-  const planetDetailImage = document.getElementById("planet-detail-image");
-  const planetDetailName = document.getElementById("planet-detail-name");
-  const planetDetailDescription = document.getElementById("planet-detail-description");
-  const planetDistance = document.getElementById("planet-distance");
-  const planetRadius = document.getElementById("planet-radius");
-  const planetMass = document.getElementById("planet-mass");
-  const planetDensity = document.getElementById("planet-density");
-  const planetOrbitalPeriod = document.getElementById("planet-orbital-period");
-  const planetRotation = document.getElementById("planet-rotation");
-  const planetMoons = document.getElementById("planet-moons");
-  const planetGravity = document.getElementById("planet-gravity");
-  const planetVolume = document.getElementById("planet-volume");
-  const planetFacts = document.querySelectorAll("#planet-facts li span");
-  const planplanetPerihelionetFacts = document.getElementById("planet-perihelion");
-  const planetAphelion = document.getElementById("planet-aphelion");
-  const planetEccentricity = document.getElementById("planet-eccentricity");
-  const planetInclination = document.getElementById("planet-inclination");
-  const planetAxialTilt = document.getElementById("planet-axial-tilt");
-  const planetTemp = document.getElementById("planet-temp");
-  const planetEscape = document.getElementById("planet-escape");
-
-  planetDetailImage.setAttribute("src", finalPlanetsData[6].image);
-  planetDetailImage.setAttribute("alt", finalPlanetsData[6].englishName)
-  planetDetailName.innerText = finalPlanetsData[6].englishName;
-  planetDetailDescription.innerText = finalPlanetsData[6].description;
-  planetDistance.innerText = `${(finalPlanetsData[6].semimajorAxis / 1_000_000).toFixed(1)} KM`;
-  planetRadius.innerText = `${Math.trunc(finalPlanetsData[6].meanRadius)} KM`;
-  planetMass.innerText = `${(finalPlanetsData[6].mass.massValue).toFixed(5)} x 10^24 kg`;
-  planetDensity.innerText = `${(finalPlanetsData[6].density).toFixed(2)} g/cm³`;
-  planetOrbitalPeriod.innerText = `${(finalPlanetsData[6].sideralOrbit).toFixed(2)} days`;
-  planetRotation.innerText = `${(finalPlanetsData[6].sideralRotation).toFixed(2)} hours`;
-  planetMoons.innerText = finalPlanetsData[j].moons ? finalPlanetsData[6].moons.length : 0;
-  planetGravity.innerText = `${(finalPlanetsData[6].gravity).toFixed(2)} m/s²`;
-  planetVolume.innerText = `${finalPlanetsData[6].vol.volValue} × 10^12 km³`;
-  planetFacts[0].innerText = `Mass: ${planetMass.innerText}`;
-  planetFacts[1].innerText = `Surface gravity: ${planetGravity.innerText}`;
-  planetFacts[2].innerText = `Density: ${planetDensity.innerText}`;
-  planetFacts[3].innerText = `Axial tilt: ${finalPlanetsData[6].axialTilt}°`;
-  planplanetPerihelionetFacts.innerText = `${(finalPlanetsData[6].perihelion / 1_000_000).toFixed(1)} KM`
-  planetAphelion.innerText = `${(finalPlanetsData[6].aphelion / 1_000_000).toFixed(1)}M KM`
-  planetEccentricity.innerText = finalPlanetsData[6].eccentricity;
-  planetInclination.innerText = finalPlanetsData[6].inclination ? finalPlanetsData[j].inclination : "N/A";
-  planetAxialTilt.innerText = `${(finalPlanetsData[6].axialTilt).toFixed(2)}°`;
-  planetTemp.innerText = `${finalPlanetsData[6].avgTemp}°C`
-  planetEscape.innerText = `${(finalPlanetsData[6].escape / 1000).toFixed(2)} km/s`
-
 
   const planetsGrid = document.querySelectorAll("#planets-grid .planet-card");
   for (let i = 0; i < planetsGrid.length; i++) {
@@ -398,26 +352,26 @@ async function planetsData() {
       // console.log(e.currentTarget.getAttribute("data-planet-id"))
       for (let j = 0; j < planetsGrid.length; j++) {
         if (e.currentTarget.getAttribute("data-planet-id") == finalPlanetsData[j].englishName.toLowerCase()) {
-          // const planetDetailImage = document.getElementById("planet-detail-image");
-          // const planetDetailName = document.getElementById("planet-detail-name");
-          // const planetDetailDescription = document.getElementById("planet-detail-description");
-          // const planetDistance = document.getElementById("planet-distance");
-          // const planetRadius = document.getElementById("planet-radius");
-          // const planetMass = document.getElementById("planet-mass");
-          // const planetDensity = document.getElementById("planet-density");
-          // const planetOrbitalPeriod = document.getElementById("planet-orbital-period");
-          // const planetRotation = document.getElementById("planet-rotation");
-          // const planetMoons = document.getElementById("planet-moons");
-          // const planetGravity = document.getElementById("planet-gravity");
-          // const planetVolume = document.getElementById("planet-volume");
-          // const planetFacts = document.querySelectorAll("#planet-facts li span");
-          // const planplanetPerihelionetFacts = document.getElementById("planet-perihelion");
-          // const planetAphelion = document.getElementById("planet-aphelion");
-          // const planetEccentricity = document.getElementById("planet-eccentricity");
-          // const planetInclination = document.getElementById("planet-inclination");
-          // const planetAxialTilt = document.getElementById("planet-axial-tilt");
-          // const planetTemp = document.getElementById("planet-temp");
-          // const planetEscape = document.getElementById("planet-escape");
+          const planetDetailImage = document.getElementById("planet-detail-image");
+          const planetDetailName = document.getElementById("planet-detail-name");
+          const planetDetailDescription = document.getElementById("planet-detail-description");
+          const planetDistance = document.getElementById("planet-distance");
+          const planetRadius = document.getElementById("planet-radius");
+          const planetMass = document.getElementById("planet-mass");
+          const planetDensity = document.getElementById("planet-density");
+          const planetOrbitalPeriod = document.getElementById("planet-orbital-period");
+          const planetRotation = document.getElementById("planet-rotation");
+          const planetMoons = document.getElementById("planet-moons");
+          const planetGravity = document.getElementById("planet-gravity");
+          const planetVolume = document.getElementById("planet-volume");
+          const planetFacts = document.querySelectorAll("#planet-facts li span");
+          const planplanetPerihelionetFacts = document.getElementById("planet-perihelion");
+          const planetAphelion = document.getElementById("planet-aphelion");
+          const planetEccentricity = document.getElementById("planet-eccentricity");
+          const planetInclination = document.getElementById("planet-inclination");
+          const planetAxialTilt = document.getElementById("planet-axial-tilt");
+          const planetTemp = document.getElementById("planet-temp");
+          const planetEscape = document.getElementById("planet-escape");
 
 
           planetDetailImage.setAttribute("src", finalPlanetsData[j].image);
